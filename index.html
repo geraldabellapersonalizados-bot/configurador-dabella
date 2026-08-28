@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:24px;
+  font-family:Arial,sans-serif;
+  background:#f7f7f7;
+  color:#1b1b1b;
+}
+
+.config{
+  max-width:1150px;
+  margin:auto;
+}
+
+h1{
+  font-size:30px;
+  margin:0 0 6px;
+}
+
+.sub{
+  color:#666;
+  margin-bottom:25px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:12px;
+  padding:25px;
+  margin-bottom:22px;
+}
+
+.step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.number{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+.step h2{
+  margin:0;
+  font-size:22px;
+}
+
+/* QUALIDADE */
+
+.qualities{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.quality{
+  border:2px solid #ddd;
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  cursor:pointer;
+}
+
+.quality.active{
+  border-color:#078f3e;
+  background:#f0fff5;
+}
+
+.quality b{
+  display:block;
+  margin-bottom:8px;
+}
+
+.price{
+  font-size:24px;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+/* CONTADORES */
+
+.counter{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+}
+
+.counter button{
+  width:36px;
+  height:36px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  background:#fff;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.counter span{
+  min-width:24px;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* DISTRIBUIÇÃO */
+
+.piece{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr .55fr;
+  gap:18px;
+  align-items:center;
+  padding:19px 0;
+  border-bottom:1px solid #eee;
+}
+
+.ok{
+  color:#078f3e;
+  font-weight:bold;
+}
+
+.bad{
+  color:#d52b2b;
+  font-weight:bold;
+}
+
+.totalBox{
+  padding:18px;
+  border-radius:8px;
+  background:#effcf4;
+  border:1px solid #b4dfc2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+/* TAMANHOS */
+
+.info{
+  padding:18px;
+  border-radius:8px;
+  border:1px solid #e3cc81;
+  background:#fff9e8;
+}
+
+.pieceSizeGroup{
+  margin-bottom:25px;
+}
+
+.pieceSizeTitle{
+  font-size:20px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.genderBlock{
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:20px;
+  margin:12px 0;
+}
+
+.genderBlockMale{
+  border-left:5px solid #222;
+}
+
+.genderBlockFemale{
+  border-left:5px solid #777;
+}
+
+.genderHeader{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.genderTitle{
+  font-size:18px;
+  font-weight:bold;
+}
+
+.progressGood{
+  color:#078f3e;
+  font-weight:bold;
+}
+
+.progressBad{
+  color:#d52b2b;
+  font-weight:bold;
+}
+
+.colorRow{
+  margin-bottom:18px;
+}
+
+select{
+  padding:10px 14px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  background:#fff;
+}
+
+.sizes{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.size{
+  text-align:center;
+}
+
+.size b{
+  display:block;
+  margin-bottom:6px;
+}
+
+.size .counter{
+  gap:4px;
+}
+
+.size .counter button{
+  width:30px;
+  height:30px;
+  font-size:17px;
+}
+
+/* PERSONALIZAÇÃO */
+
+.customization{
+  border-bottom:1px solid #eee;
+  padding:18px 0;
+}
+
+.customization:last-child{
+  border-bottom:0;
+}
+
+.customHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.customInfo b{
+  display:block;
+  margin-bottom:4px;
+}
+
+.customInfo small{
+  color:#666;
+}
+
+.toggleButton{
+  padding:9px 18px;
+  border:1px solid #078f3e;
+  background:#fff;
+  color:#078f3e;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.toggleButton.active{
+  background:#078f3e;
+  color:#fff;
+}
+
+.customOptions{
+  display:none;
+  margin-top:15px;
+  padding:16px;
+  border-radius:9px;
+  background:#fafafa;
+  border:1px solid #ddd;
+}
+
+.customOptions.show{
+  display:block;
+}
+
+.allOption{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+  font-weight:bold;
+}
+
+/* AQUI ESTÁ A MUDANÇA PRINCIPAL */
+
+.customPieceOptions{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+
+.optionLine{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:15px;
+  border:1px solid #e3e3e3;
+  border-radius:9px;
+  background:#fff;
+  min-width:0;
+}
+
+.optionName{
+  text-align:center;
+  width:100%;
+}
+
+.optionName b{
+  display:block;
+}
+
+.optionLimit{
+  margin-top:3px;
+  color:#777;
+  font-size:13px;
+}
+
+.optionLine .counter{
+  justify-content:center;
+}
+
+.optionMax{
+  font-weight:bold;
+  color:#555;
+}
+
+.customTotal{
+  margin-top:15px;
+  padding-top:14px;
+  border-top:1px solid #ddd;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-weight:bold;
+}
+
+.customPrice{
+  color:#078f3e;
+  font-size:18px;
+}
+
+/* UPLOAD */
+
+textarea{
+  width:100%;
+  min-height:100px;
+  resize:vertical;
+  padding:12px;
+  margin-top:15px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+/* FINAL */
+
+.total{
+  font-size:29px;
+  font-weight:bold;
+  color:#078f3e;
+}
+
+.warning{
+  margin-top:12px;
+  color:#d52b2b;
+}
+
+.cart{
+  width:100%;
+  margin-top:18px;
+  padding:18px;
+  border:0;
+  border-radius:8px;
+  background:#078f3e;
+  color:#fff;
+  font-size:19px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1000px){
+
+  .customPieceOptions{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+}
+
+@media(max-width:760px){
+
+  body{
+    padding:12px;
+  }
+
+  .qualities{
+    grid-template-columns:1fr;
+  }
+
+  .piece{
+    grid-template-columns:1fr;
+  }
+
+  .customPieceOptions{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .customHeader,
+  .customTotal,
+  .totalBox{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+}
+
+@media(max-width:480px){
+
+  .customPieceOptions{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="config">
+
+<h1>Configure o seu Kit</h1>
+<div class="sub" id="kitSubtitle">Pro Complete — 10 peças</div>
+
+<!-- 1 QUALIDADE -->
+
+<div class="card">
+
+<div class="step">
+<div class="number">1</div>
+<h2>Escolha a qualidade</h2>
+</div>
+
+<div class="qualities">
+
+<div class="quality" onclick="selectQuality(this,'Basic')">
+<b>BASIC</b>
+155 g/m²
+<div class="price" id="priceBasic">€0,00</div>
+</div>
+
+<div class="quality active" onclick="selectQuality(this,'Premium')">
+<b>PREMIUM</b>
+185–190 g/m²
+<div class="price" id="pricePremium">€0,00</div>
+</div>
+
+<div class="quality" onclick="selectQuality(this,'Premium Comfort')">
+<b>PREMIUM COMFORT</b>
+160 g/m² · Algodão penteado
+<div class="price" id="pricePremiumComfort">€0,00</div>
+</div>
+
+</div>
+</div>
+
+<!-- 2 DISTRIBUIÇÃO -->
+
+<div class="card">
+
+<div class="step">
+<div class="number">2</div>
+<h2>Distribua as peças</h2>
+</div>
+
+<p style="color:#666">
+Escolha quantas peças serão Masculinas e quantas serão Femininas.
+</p>
+
+<div id="pieces"></div>
+
+<div class="totalBox">
+
+<b>Total do kit</b>
+
+<span>
+<b id="distributed">0</b>
+/
+<b id="kitTotal">10</b>
+peças
+</span>
+
+</div>
+
+</div>
+
+<!-- 3 TAMANHOS -->
+
+<div class="card">
+
+<div class="step">
+<div class="number">3</div>
+<h2>Tamanhos e cores</h2>
+</div>
+
+<p style="color:#666">
+Os tamanhos aparecem automaticamente conforme a distribuição feita acima.
+</p>
+
+<div id="sizeColorSections"></div>
+
+</div>
+
+<!-- 4 PERSONALIZAÇÃO -->
+
+<div class="card">
+
+<div class="step">
+<div class="number">4</div>
+<h2>Personalização</h2>
+</div>
+
+<div class="customization">
+
+<div class="customHeader">
+
+<div class="customInfo">
+
+<b>Logo frontal</b>
+
+<small>
+Incluída em todas as peças
+</small>
+
+</div>
+
+<b class="ok">
+INCLUÍDA
+</b>
+
+</div>
+
+</div>
+
+<div id="customizations"></div>
+
+</div>
+
+<!-- 5 LOGO -->
+
+<div class="card">
+
+<div class="step">
+<div class="number">5</div>
+<h2>Logo / Arte</h2>
+</div>
+
+<input
+type="file"
+accept=".png,.jpg,.jpeg,.pdf,.svg"
+>
+
+<p>
+<small>
+Formatos aceites: PNG, JPG, PDF ou SVG.
+</small>
+</p>
+
+<textarea
+placeholder="Observações sobre a personalização">
+</textarea>
+
+</div>
+
+<!-- 6 RESUMO -->
+
+<div class="card">
+
+<div class="step">
+<div class="number">6</div>
+<h2>Resumo</h2>
+</div>
+
+<p>
+<b id="summaryKitName">Pro Complete — 10 peças</b>
+</p>
+
+<p>
+<span id="summaryComposition">5 T-shirts + 2 Polos + 1 Sweatshirt + 1 Hoodie + 1 Softshell</span>
+</p>
+
+<p>
+Qualidade:
+<b id="summaryQuality">
+Premium
+</b>
+</p>
+
+<div id="summaryGender"></div>
+
+<div id="summaryExtras"></div>
+
+<div class="totalBox">
+
+<span>
+Preço do kit + personalizações
+</span>
+
+<span
+class="total"
+id="finalPrice">
+€179,90
+</span>
+
+</div>
+
+<div
+class="warning"
+id="warning">
+
+<span id="warningText">Distribua todas as 10 peças para concluir.</span>
+
+</div>
+
+<button
+class="cart"
+onclick="finish()">
+
+ADICIONAR AO CARRINHO
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* =========================
+DADOS DO KIT
+========================= */
+
+const KIT_DATA = {"kit-01-start":{"handle":"kit-01-start","nome":"Start — 3 peças","composicao":"3 T-shirts","totalPecas":3,"pieces":[{"name":"T-shirt","qty":3}],"prices":{"Basic":55.9,"Premium":58.9,"Premium Comfort":62.9},"skus":{"Basic":"DB-KIT-001-BAS","Premium":"DB-KIT-001-PRE","Premium Comfort":"DB-KIT-001-COM"}},"kit-02-week":{"handle":"kit-02-week","nome":"Week — 5 peças","composicao":"5 T-shirts","totalPecas":5,"pieces":[{"name":"T-shirt","qty":5}],"prices":{"Basic":76.9,"Premium":81.9,"Premium Comfort":87.9},"skus":{"Basic":"DB-KIT-002-BAS","Premium":"DB-KIT-002-PRE","Premium Comfort":"DB-KIT-002-COM"}},"kit-03-polo":{"handle":"kit-03-polo","nome":"Polo — 3 peças","composicao":"2 T-shirts + 1 Polo","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Polo","qty":1}],"prices":{"Basic":59.9,"Premium":64.9,"Premium Comfort":65.9},"skus":{"Basic":"DB-KIT-003-BAS","Premium":"DB-KIT-003-PRE","Premium Comfort":"DB-KIT-003-COM"}},"kit-04-sweat":{"handle":"kit-04-sweat","nome":"Sweat — 3 peças","composicao":"2 T-shirts + 1 Sweatshirt sem capuz","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Sweatshirt","qty":1}],"prices":{"Basic":65.9,"Premium":69.9,"Premium Comfort":78.9},"skus":{"Basic":"DB-KIT-004-BAS","Premium":"DB-KIT-004-PRE","Premium Comfort":"DB-KIT-004-COM"}},"kit-05-hoodie":{"handle":"kit-05-hoodie","nome":"Hoodie — 3 peças","composicao":"2 T-shirts + 1 Hoodie com capuz","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Hoodie","qty":1}],"prices":{"Basic":68.9,"Premium":78.9,"Premium Comfort":83.9},"skus":{"Basic":"DB-KIT-005-BAS","Premium":"DB-KIT-005-PRE","Premium Comfort":"DB-KIT-005-COM"}},"kit-06-exterior":{"handle":"kit-06-exterior","nome":"Exterior — 3 peças","composicao":"2 T-shirts + 1 Softshell","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Softshell","qty":1}],"prices":{"Basic":70.9,"Premium":90.9,"Premium Comfort":98.9},"skus":{"Basic":"DB-KIT-006-BAS","Premium":"DB-KIT-006-PRE","Premium Comfort":"DB-KIT-006-COM"}},"kit-07-polo-sweat":{"handle":"kit-07-polo-sweat","nome":"Polo Sweat — 4 peças","composicao":"2 T-shirts + 1 Polo + 1 Sweatshirt sem capuz","totalPecas":4,"pieces":[{"name":"T-shirt","qty":2},{"name":"Polo","qty":1},{"name":"Sweatshirt","qty":1}],"prices":{"Basic":80.9,"Premium":86.9,"Premium Comfort":94.9},"skus":{"Basic":"DB-KIT-007-BAS","Premium":"DB-KIT-007-PRE","Premium Comfort":"DB-KIT-007-COM"}},"kit-08-sweat-hoodie":{"handle":"kit-08-sweat-hoodie","nome":"Sweat Hoodie — 4 peças","composicao":"2 T-shirts + 1 Sweatshirt sem capuz + 1 Hoodie com capuz","totalPecas":4,"pieces":[{"name":"T-shirt","qty":2},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1}],"prices":{"Basic":88.9,"Premium":100.9,"Premium Comfort":112.9},"skus":{"Basic":"DB-KIT-008-BAS","Premium":"DB-KIT-008-PRE","Premium Comfort":"DB-KIT-008-COM"}},"kit-09-sweat-exterior":{"handle":"kit-09-sweat-exterior","nome":"Sweat Exterior — 4 peças","composicao":"2 T-shirts + 1 Sweatshirt sem capuz + 1 Softshell","totalPecas":4,"pieces":[{"name":"T-shirt","qty":2},{"name":"Sweatshirt","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":91.9,"Premium":112.9,"Premium Comfort":127.9},"skus":{"Basic":"DB-KIT-009-BAS","Premium":"DB-KIT-009-PRE","Premium Comfort":"DB-KIT-009-COM"}},"kit-10-hoodie-exterior":{"handle":"kit-10-hoodie-exterior","nome":"Hoodie Exterior — 4 peças","composicao":"2 T-shirts + 1 Hoodie com capuz + 1 Softshell","totalPecas":4,"pieces":[{"name":"T-shirt","qty":2},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":93.9,"Premium":122.9,"Premium Comfort":132.9},"skus":{"Basic":"DB-KIT-010-BAS","Premium":"DB-KIT-010-PRE","Premium Comfort":"DB-KIT-010-COM"}},"kit-11-pro":{"handle":"kit-11-pro","nome":"Pro — 6 peças","composicao":"3 T-shirts + 1 Polo + 1 Sweatshirt sem capuz + 1 Softshell","totalPecas":6,"pieces":[{"name":"T-shirt","qty":3},{"name":"Polo","qty":1},{"name":"Sweatshirt","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":116.9,"Premium":140.9,"Premium Comfort":155.9},"skus":{"Basic":"DB-KIT-011-BAS","Premium":"DB-KIT-011-PRE","Premium Comfort":"DB-KIT-011-COM"}},"kit-12-complete":{"handle":"kit-12-complete","nome":"Complete — 7 peças","composicao":"3 T-shirts + 1 Polo + 1 Sweatshirt sem capuz + 1 Hoodie com capuz + 1 Softshell","totalPecas":7,"pieces":[{"name":"T-shirt","qty":3},{"name":"Polo","qty":1},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":139.9,"Premium":172.9,"Premium Comfort":189.9},"skus":{"Basic":"DB-KIT-012-BAS","Premium":"DB-KIT-012-PRE","Premium Comfort":"DB-KIT-012-COM"}},"kit-13-dupla-start":{"handle":"kit-13-dupla-start","nome":"Dupla Start — 4 peças","composicao":"4 T-shirts","totalPecas":4,"pieces":[{"name":"T-shirt","qty":4}],"prices":{"Basic":65.9,"Premium":69.9,"Premium Comfort":75.9},"skus":{"Basic":"DB-KIT-013-BAS","Premium":"DB-KIT-013-PRE","Premium Comfort":"DB-KIT-013-COM"}},"kit-14-dupla-polo":{"handle":"kit-14-dupla-polo","nome":"Dupla Polo — 6 peças","composicao":"4 T-shirts + 2 Polos","totalPecas":6,"pieces":[{"name":"T-shirt","qty":4},{"name":"Polo","qty":2}],"prices":{"Basic":95.9,"Premium":104.9,"Premium Comfort":107.9},"skus":{"Basic":"DB-KIT-014-BAS","Premium":"DB-KIT-014-PRE","Premium Comfort":"DB-KIT-014-COM"}},"kit-15-dupla-sweat":{"handle":"kit-15-dupla-sweat","nome":"Dupla Sweat — 6 peças","composicao":"4 T-shirts + 2 Sweatshirts sem capuz","totalPecas":6,"pieces":[{"name":"T-shirt","qty":4},{"name":"Sweatshirt","qty":2}],"prices":{"Basic":107.9,"Premium":113.9,"Premium Comfort":132.9},"skus":{"Basic":"DB-KIT-015-BAS","Premium":"DB-KIT-015-PRE","Premium Comfort":"DB-KIT-015-COM"}},"kit-16-dupla-hoodie":{"handle":"kit-16-dupla-hoodie","nome":"Dupla Hoodie — 6 peças","composicao":"4 T-shirts + 2 Hoodies com capuz","totalPecas":6,"pieces":[{"name":"T-shirt","qty":4},{"name":"Hoodie","qty":2}],"prices":{"Basic":111.9,"Premium":132.9,"Premium Comfort":142.9},"skus":{"Basic":"DB-KIT-016-BAS","Premium":"DB-KIT-016-PRE","Premium Comfort":"DB-KIT-016-COM"}},"kit-17-dupla-exterior":{"handle":"kit-17-dupla-exterior","nome":"Dupla Exterior — 6 peças","composicao":"4 T-shirts + 2 Softshells","totalPecas":6,"pieces":[{"name":"T-shirt","qty":4},{"name":"Softshell","qty":2}],"prices":{"Basic":117.9,"Premium":156.9,"Premium Comfort":172.9},"skus":{"Basic":"DB-KIT-017-BAS","Premium":"DB-KIT-017-PRE","Premium Comfort":"DB-KIT-017-COM"}},"kit-18-dupla-mix":{"handle":"kit-18-dupla-mix","nome":"Dupla Mix — 8 peças","composicao":"4 T-shirts + 2 Sweatshirts sem capuz + 2 Hoodies com capuz","totalPecas":8,"pieces":[{"name":"T-shirt","qty":4},{"name":"Sweatshirt","qty":2},{"name":"Hoodie","qty":2}],"prices":{"Basic":153.9,"Premium":176.9,"Premium Comfort":199.9},"skus":{"Basic":"DB-KIT-018-BAS","Premium":"DB-KIT-018-PRE","Premium Comfort":"DB-KIT-018-COM"}},"kit-19-dupla-complete":{"handle":"kit-19-dupla-complete","nome":"Dupla Complete — 12 peças","composicao":"4 T-shirts + 2 Polos + 2 Sweatshirts sem capuz + 2 Hoodies com capuz + 2 Softshells","totalPecas":12,"pieces":[{"name":"T-shirt","qty":4},{"name":"Polo","qty":2},{"name":"Sweatshirt","qty":2},{"name":"Hoodie","qty":2},{"name":"Softshell","qty":2}],"prices":{"Basic":233.9,"Premium":297.9,"Premium Comfort":329.9},"skus":{"Basic":"DB-KIT-019-BAS","Premium":"DB-KIT-019-PRE","Premium Comfort":"DB-KIT-019-COM"}},"kit-20-trio-start":{"handle":"kit-20-trio-start","nome":"Trio Start — 6 peças","composicao":"6 T-shirts","totalPecas":6,"pieces":[{"name":"T-shirt","qty":6}],"prices":{"Basic":86.9,"Premium":92.9,"Premium Comfort":100.9},"skus":{"Basic":"DB-KIT-020-BAS","Premium":"DB-KIT-020-PRE","Premium Comfort":"DB-KIT-020-COM"}},"kit-21-trio-mix":{"handle":"kit-21-trio-mix","nome":"Trio Mix — 12 peças","composicao":"6 T-shirts + 3 Polos + 3 Sweatshirts sem capuz","totalPecas":12,"pieces":[{"name":"T-shirt","qty":6},{"name":"Polo","qty":3},{"name":"Sweatshirt","qty":3}],"prices":{"Basic":192.9,"Premium":209.9,"Premium Comfort":234.9},"skus":{"Basic":"DB-KIT-021-BAS","Premium":"DB-KIT-021-PRE","Premium Comfort":"DB-KIT-021-COM"}},"kit-22-trio-complete":{"handle":"kit-22-trio-complete","nome":"Trio Complete — 18 peças","composicao":"6 T-shirts + 3 Polos + 3 Sweatshirts sem capuz + 3 Hoodies com capuz + 3 Softshells","totalPecas":18,"pieces":[{"name":"T-shirt","qty":6},{"name":"Polo","qty":3},{"name":"Sweatshirt","qty":3},{"name":"Hoodie","qty":3},{"name":"Softshell","qty":3}],"prices":{"Basic":338.9,"Premium":434.9,"Premium Comfort":482.9},"skus":{"Basic":"DB-KIT-022-BAS","Premium":"DB-KIT-022-PRE","Premium Comfort":"DB-KIT-022-COM"}},"kit-23-empresa-5-start":{"handle":"kit-23-empresa-5-start","nome":"Empresa 5 Start — 10 peças","composicao":"10 T-shirts","totalPecas":10,"pieces":[{"name":"T-shirt","qty":10}],"prices":{"Basic":127.9,"Premium":137.9,"Premium Comfort":151.9},"skus":{"Basic":"DB-KIT-023-BAS","Premium":"DB-KIT-023-PRE","Premium Comfort":"DB-KIT-023-COM"}},"kit-24-empresa-5-week":{"handle":"kit-24-empresa-5-week","nome":"Empresa 5 Week — 15 peças","composicao":"15 T-shirts","totalPecas":15,"pieces":[{"name":"T-shirt","qty":15}],"prices":{"Basic":179.9,"Premium":194.9,"Premium Comfort":214.9},"skus":{"Basic":"DB-KIT-024-BAS","Premium":"DB-KIT-024-PRE","Premium Comfort":"DB-KIT-024-COM"}},"kit-25-empresa-5-polo":{"handle":"kit-25-empresa-5-polo","nome":"Empresa 5 Polo — 15 peças","composicao":"10 T-shirts + 5 Polos","totalPecas":15,"pieces":[{"name":"T-shirt","qty":10},{"name":"Polo","qty":5}],"prices":{"Basic":201.9,"Premium":223.9,"Premium Comfort":231.9},"skus":{"Basic":"DB-KIT-025-BAS","Premium":"DB-KIT-025-PRE","Premium Comfort":"DB-KIT-025-COM"}},"kit-26-empresa-5-sweat":{"handle":"kit-26-empresa-5-sweat","nome":"Empresa 5 Sweat — 15 peças","composicao":"10 T-shirts + 5 Sweatshirts sem capuz","totalPecas":15,"pieces":[{"name":"T-shirt","qty":10},{"name":"Sweatshirt","qty":5}],"prices":{"Basic":231.9,"Premium":247.9,"Premium Comfort":293.9},"skus":{"Basic":"DB-KIT-026-BAS","Premium":"DB-KIT-026-PRE","Premium Comfort":"DB-KIT-026-COM"}},"kit-27-empresa-5-hoodie":{"handle":"kit-27-empresa-5-hoodie","nome":"Empresa 5 Hoodie — 15 peças","composicao":"10 T-shirts + 5 Hoodies com capuz","totalPecas":15,"pieces":[{"name":"T-shirt","qty":10},{"name":"Hoodie","qty":5}],"prices":{"Basic":242.9,"Premium":294.9,"Premium Comfort":320.9},"skus":{"Basic":"DB-KIT-027-BAS","Premium":"DB-KIT-027-PRE","Premium Comfort":"DB-KIT-027-COM"}},"kit-28-empresa-5-exterior":{"handle":"kit-28-empresa-5-exterior","nome":"Empresa 5 Exterior — 15 peças","composicao":"10 T-shirts + 5 Softshells","totalPecas":15,"pieces":[{"name":"T-shirt","qty":10},{"name":"Softshell","qty":5}],"prices":{"Basic":256.9,"Premium":354.9,"Premium Comfort":394.9},"skus":{"Basic":"DB-KIT-028-BAS","Premium":"DB-KIT-028-PRE","Premium Comfort":"DB-KIT-028-COM"}},"kit-29-empresa-5-winter":{"handle":"kit-29-empresa-5-winter","nome":"Empresa 5 Winter — 20 peças","composicao":"10 T-shirts + 5 Sweatshirts sem capuz + 5 Softshells","totalPecas":20,"pieces":[{"name":"T-shirt","qty":10},{"name":"Sweatshirt","qty":5},{"name":"Softshell","qty":5}],"prices":{"Basic":359.9,"Premium":464.9,"Premium Comfort":537.9},"skus":{"Basic":"DB-KIT-029-BAS","Premium":"DB-KIT-029-PRE","Premium Comfort":"DB-KIT-029-COM"}},"kit-30-empresa-5-mix":{"handle":"kit-30-empresa-5-mix","nome":"Empresa 5 Mix — 20 peças","composicao":"10 T-shirts + 5 Sweatshirts sem capuz + 5 Hoodies com capuz","totalPecas":20,"pieces":[{"name":"T-shirt","qty":10},{"name":"Sweatshirt","qty":5},{"name":"Hoodie","qty":5}],"prices":{"Basic":346.9,"Premium":404.9,"Premium Comfort":462.9},"skus":{"Basic":"DB-KIT-030-BAS","Premium":"DB-KIT-030-PRE","Premium Comfort":"DB-KIT-030-COM"}},"kit-31-empresa-5-complete":{"handle":"kit-31-empresa-5-complete","nome":"Empresa 5 Complete — 35 peças","composicao":"15 T-shirts + 5 Polos + 5 Sweatshirts sem capuz + 5 Hoodies com capuz + 5 Softshells","totalPecas":35,"pieces":[{"name":"T-shirt","qty":15},{"name":"Polo","qty":5},{"name":"Sweatshirt","qty":5},{"name":"Hoodie","qty":5},{"name":"Softshell","qty":5}],"prices":{"Basic":599.9,"Premium":763.9,"Premium Comfort":850.9},"skus":{"Basic":"DB-KIT-031-BAS","Premium":"DB-KIT-031-PRE","Premium Comfort":"DB-KIT-031-COM"}},"kit-32-empresa-10-start":{"handle":"kit-32-empresa-10-start","nome":"Empresa 10 Start — 20 peças","composicao":"20 T-shirts","totalPecas":20,"pieces":[{"name":"T-shirt","qty":20}],"prices":{"Basic":231.9,"Premium":250.9,"Premium Comfort":277.9},"skus":{"Basic":"DB-KIT-032-BAS","Premium":"DB-KIT-032-PRE","Premium Comfort":"DB-KIT-032-COM"}},"kit-33-empresa-10-week":{"handle":"kit-33-empresa-10-week","nome":"Empresa 10 Week — 30 peças","composicao":"30 T-shirts","totalPecas":30,"pieces":[{"name":"T-shirt","qty":30}],"prices":{"Basic":334.9,"Premium":364.9,"Premium Comfort":404.9},"skus":{"Basic":"DB-KIT-033-BAS","Premium":"DB-KIT-033-PRE","Premium Comfort":"DB-KIT-033-COM"}},"kit-34-empresa-10-polo":{"handle":"kit-34-empresa-10-polo","nome":"Empresa 10 Polo — 30 peças","composicao":"20 T-shirts + 10 Polos","totalPecas":30,"pieces":[{"name":"T-shirt","qty":20},{"name":"Polo","qty":10}],"prices":{"Basic":377.9,"Premium":421.9,"Premium Comfort":438.9},"skus":{"Basic":"DB-KIT-034-BAS","Premium":"DB-KIT-034-PRE","Premium Comfort":"DB-KIT-034-COM"}},"kit-35-empresa-10-sweat":{"handle":"kit-35-empresa-10-sweat","nome":"Empresa 10 Sweat — 30 peças","composicao":"20 T-shirts + 10 Sweatshirts sem capuz","totalPecas":30,"pieces":[{"name":"T-shirt","qty":20},{"name":"Sweatshirt","qty":10}],"prices":{"Basic":438.9,"Premium":470.9,"Premium Comfort":562.9},"skus":{"Basic":"DB-KIT-035-BAS","Premium":"DB-KIT-035-PRE","Premium Comfort":"DB-KIT-035-COM"}},"kit-36-empresa-10-hoodie":{"handle":"kit-36-empresa-10-hoodie","nome":"Empresa 10 Hoodie — 30 peças","composicao":"20 T-shirts + 10 Hoodies com capuz","totalPecas":30,"pieces":[{"name":"T-shirt","qty":20},{"name":"Hoodie","qty":10}],"prices":{"Basic":460.9,"Premium":565.9,"Premium Comfort":616.9},"skus":{"Basic":"DB-KIT-036-BAS","Premium":"DB-KIT-036-PRE","Premium Comfort":"DB-KIT-036-COM"}},"kit-37-empresa-10-exterior":{"handle":"kit-37-empresa-10-exterior","nome":"Empresa 10 Exterior — 30 peças","composicao":"20 T-shirts + 10 Softshells","totalPecas":30,"pieces":[{"name":"T-shirt","qty":20},{"name":"Softshell","qty":10}],"prices":{"Basic":487.9,"Premium":684.9,"Premium Comfort":765.9},"skus":{"Basic":"DB-KIT-037-BAS","Premium":"DB-KIT-037-PRE","Premium Comfort":"DB-KIT-037-COM"}},"kit-38-empresa-10-winter":{"handle":"kit-38-empresa-10-winter","nome":"Empresa 10 Winter — 40 peças","composicao":"20 T-shirts + 10 Sweatshirts sem capuz + 10 Softshells","totalPecas":40,"pieces":[{"name":"T-shirt","qty":20},{"name":"Sweatshirt","qty":10},{"name":"Softshell","qty":10}],"prices":{"Basic":694.9,"Premium":904.9,"Premium Comfort":1050.9},"skus":{"Basic":"DB-KIT-038-BAS","Premium":"DB-KIT-038-PRE","Premium Comfort":"DB-KIT-038-COM"}},"kit-39-empresa-10-complete":{"handle":"kit-39-empresa-10-complete","nome":"Empresa 10 Complete — 70 peças","composicao":"30 T-shirts + 10 Polos + 10 Sweatshirts sem capuz + 10 Hoodies com capuz + 10 Softshells","totalPecas":70,"pieces":[{"name":"T-shirt","qty":30},{"name":"Polo","qty":10},{"name":"Sweatshirt","qty":10},{"name":"Hoodie","qty":10},{"name":"Softshell","qty":10}],"prices":{"Basic":1174.9,"Premium":1502.9,"Premium Comfort":1675.9},"skus":{"Basic":"DB-KIT-039-BAS","Premium":"DB-KIT-039-PRE","Premium Comfort":"DB-KIT-039-COM"}},"kit-40-work-start":{"handle":"kit-40-work-start","nome":"Work Start — 3 peças","composicao":"3 T-shirts","totalPecas":3,"pieces":[{"name":"T-shirt","qty":3}],"prices":{"Basic":55.9,"Premium":58.9,"Premium Comfort":62.9},"skus":{"Basic":"DB-KIT-040-BAS","Premium":"DB-KIT-040-PRE","Premium Comfort":"DB-KIT-040-COM"}},"kit-41-work-polo":{"handle":"kit-41-work-polo","nome":"Work Polo — 4 peças","composicao":"3 T-shirts + 1 Polo","totalPecas":4,"pieces":[{"name":"T-shirt","qty":3},{"name":"Polo","qty":1}],"prices":{"Basic":70.9,"Premium":75.9,"Premium Comfort":78.9},"skus":{"Basic":"DB-KIT-041-BAS","Premium":"DB-KIT-041-PRE","Premium Comfort":"DB-KIT-041-COM"}},"kit-42-work-sweat":{"handle":"kit-42-work-sweat","nome":"Work Sweat — 4 peças","composicao":"3 T-shirts + 1 Sweatshirt sem capuz","totalPecas":4,"pieces":[{"name":"T-shirt","qty":3},{"name":"Sweatshirt","qty":1}],"prices":{"Basic":76.9,"Premium":80.9,"Premium Comfort":91.9},"skus":{"Basic":"DB-KIT-042-BAS","Premium":"DB-KIT-042-PRE","Premium Comfort":"DB-KIT-042-COM"}},"kit-43-work-hoodie":{"handle":"kit-43-work-hoodie","nome":"Work Hoodie — 4 peças","composicao":"3 T-shirts + 1 Hoodie com capuz","totalPecas":4,"pieces":[{"name":"T-shirt","qty":3},{"name":"Hoodie","qty":1}],"prices":{"Basic":78.9,"Premium":89.9,"Premium Comfort":96.9},"skus":{"Basic":"DB-KIT-043-BAS","Premium":"DB-KIT-043-PRE","Premium Comfort":"DB-KIT-043-COM"}},"kit-44-work-exterior":{"handle":"kit-44-work-exterior","nome":"Work Exterior — 4 peças","composicao":"3 T-shirts + 1 Softshell","totalPecas":4,"pieces":[{"name":"T-shirt","qty":3},{"name":"Softshell","qty":1}],"prices":{"Basic":81.9,"Premium":101.9,"Premium Comfort":111.9},"skus":{"Basic":"DB-KIT-044-BAS","Premium":"DB-KIT-044-PRE","Premium Comfort":"DB-KIT-044-COM"}},"kit-45-work-duo":{"handle":"kit-45-work-duo","nome":"Work Duo — 5 peças","composicao":"3 T-shirts + 1 Sweatshirt sem capuz + 1 Hoodie com capuz","totalPecas":5,"pieces":[{"name":"T-shirt","qty":3},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1}],"prices":{"Basic":99.9,"Premium":111.9,"Premium Comfort":124.9},"skus":{"Basic":"DB-KIT-045-BAS","Premium":"DB-KIT-045-PRE","Premium Comfort":"DB-KIT-045-COM"}},"kit-46-work-layer":{"handle":"kit-46-work-layer","nome":"Work Layer — 5 peças","composicao":"3 T-shirts + 1 Sweatshirt sem capuz + 1 Softshell","totalPecas":5,"pieces":[{"name":"T-shirt","qty":3},{"name":"Sweatshirt","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":101.9,"Premium":123.9,"Premium Comfort":139.9},"skus":{"Basic":"DB-KIT-046-BAS","Premium":"DB-KIT-046-PRE","Premium Comfort":"DB-KIT-046-COM"}},"kit-47-work-hoodie-layer":{"handle":"kit-47-work-hoodie-layer","nome":"Work Hoodie Layer — 5 peças","composicao":"3 T-shirts + 1 Hoodie com capuz + 1 Softshell","totalPecas":5,"pieces":[{"name":"T-shirt","qty":3},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":104.9,"Premium":133.9,"Premium Comfort":145.9},"skus":{"Basic":"DB-KIT-047-BAS","Premium":"DB-KIT-047-PRE","Premium Comfort":"DB-KIT-047-COM"}},"kit-48-work-pro":{"handle":"kit-48-work-pro","nome":"Work Pro — 6 peças","composicao":"3 T-shirts + 1 Polo + 1 Sweatshirt sem capuz + 1 Softshell","totalPecas":6,"pieces":[{"name":"T-shirt","qty":3},{"name":"Polo","qty":1},{"name":"Sweatshirt","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":116.9,"Premium":140.9,"Premium Comfort":155.9},"skus":{"Basic":"DB-KIT-048-BAS","Premium":"DB-KIT-048-PRE","Premium Comfort":"DB-KIT-048-COM"}},"kit-49-work-complete":{"handle":"kit-49-work-complete","nome":"Work Complete — 10 peças","composicao":"5 T-shirts + 2 Polos + 1 Sweatshirt sem capuz + 1 Hoodie com capuz + 1 Softshell","totalPecas":10,"pieces":[{"name":"T-shirt","qty":5},{"name":"Polo","qty":2},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":174.9,"Premium":212.9,"Premium Comfort":231.9},"skus":{"Basic":"DB-KIT-049-BAS","Premium":"DB-KIT-049-PRE","Premium Comfort":"DB-KIT-049-COM"}},"kit-50-winter-sweat":{"handle":"kit-50-winter-sweat","nome":"Winter Sweat — 3 peças","composicao":"2 T-shirts + 1 Sweatshirt sem capuz","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Sweatshirt","qty":1}],"prices":{"Basic":65.9,"Premium":69.9,"Premium Comfort":78.9},"skus":{"Basic":"DB-KIT-050-BAS","Premium":"DB-KIT-050-PRE","Premium Comfort":"DB-KIT-050-COM"}},"kit-51-winter-hoodie":{"handle":"kit-51-winter-hoodie","nome":"Winter Hoodie — 3 peças","composicao":"2 T-shirts + 1 Hoodie com capuz","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Hoodie","qty":1}],"prices":{"Basic":68.9,"Premium":78.9,"Premium Comfort":83.9},"skus":{"Basic":"DB-KIT-051-BAS","Premium":"DB-KIT-051-PRE","Premium Comfort":"DB-KIT-051-COM"}},"kit-52-winter-exterior":{"handle":"kit-52-winter-exterior","nome":"Winter Exterior — 3 peças","composicao":"2 T-shirts + 1 Softshell","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Softshell","qty":1}],"prices":{"Basic":70.9,"Premium":90.9,"Premium Comfort":98.9},"skus":{"Basic":"DB-KIT-052-BAS","Premium":"DB-KIT-052-PRE","Premium Comfort":"DB-KIT-052-COM"}},"kit-53-winter-duo":{"handle":"kit-53-winter-duo","nome":"Winter Duo — 4 peças","composicao":"2 T-shirts + 1 Sweatshirt sem capuz + 1 Hoodie com capuz","totalPecas":4,"pieces":[{"name":"T-shirt","qty":2},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1}],"prices":{"Basic":88.9,"Premium":100.9,"Premium Comfort":112.9},"skus":{"Basic":"DB-KIT-053-BAS","Premium":"DB-KIT-053-PRE","Premium Comfort":"DB-KIT-053-COM"}},"kit-54-winter-sweat-exterior":{"handle":"kit-54-winter-sweat-exterior","nome":"Winter Sweat Exterior — 4 peças","composicao":"2 T-shirts + 1 Sweatshirt sem capuz + 1 Softshell","totalPecas":4,"pieces":[{"name":"T-shirt","qty":2},{"name":"Sweatshirt","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":91.9,"Premium":112.9,"Premium Comfort":127.9},"skus":{"Basic":"DB-KIT-054-BAS","Premium":"DB-KIT-054-PRE","Premium Comfort":"DB-KIT-054-COM"}},"kit-55-winter-hoodie-exterior":{"handle":"kit-55-winter-hoodie-exterior","nome":"Winter Hoodie Exterior — 4 peças","composicao":"2 T-shirts + 1 Hoodie com capuz + 1 Softshell","totalPecas":4,"pieces":[{"name":"T-shirt","qty":2},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":93.9,"Premium":122.9,"Premium Comfort":132.9},"skus":{"Basic":"DB-KIT-055-BAS","Premium":"DB-KIT-055-PRE","Premium Comfort":"DB-KIT-055-COM"}},"kit-56-winter-pro":{"handle":"kit-56-winter-pro","nome":"Winter Pro — 6 peças","composicao":"3 T-shirts + 1 Sweatshirt sem capuz + 1 Hoodie com capuz + 1 Softshell","totalPecas":6,"pieces":[{"name":"T-shirt","qty":3},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":124.9,"Premium":155.9,"Premium Comfort":173.9},"skus":{"Basic":"DB-KIT-056-BAS","Premium":"DB-KIT-056-PRE","Premium Comfort":"DB-KIT-056-COM"}},"kit-57-winter-complete":{"handle":"kit-57-winter-complete","nome":"Winter Complete — 7 peças","composicao":"3 T-shirts + 1 Polo + 1 Sweatshirt sem capuz + 1 Hoodie com capuz + 1 Softshell","totalPecas":7,"pieces":[{"name":"T-shirt","qty":3},{"name":"Polo","qty":1},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":139.9,"Premium":172.9,"Premium Comfort":189.9},"skus":{"Basic":"DB-KIT-057-BAS","Premium":"DB-KIT-057-PRE","Premium Comfort":"DB-KIT-057-COM"}},"kit-58-pro-start":{"handle":"kit-58-pro-start","nome":"Pro Start — 3 peças","composicao":"2 T-shirts + 1 Polo","totalPecas":3,"pieces":[{"name":"T-shirt","qty":2},{"name":"Polo","qty":1}],"prices":{"Basic":59.9,"Premium":64.9,"Premium Comfort":65.9},"skus":{"Basic":"DB-KIT-058-BAS","Premium":"DB-KIT-058-PRE","Premium Comfort":"DB-KIT-058-COM"}},"kit-59-pro-polo":{"handle":"kit-59-pro-polo","nome":"Pro Polo — 5 peças","composicao":"3 T-shirts + 2 Polos","totalPecas":5,"pieces":[{"name":"T-shirt","qty":3},{"name":"Polo","qty":2}],"prices":{"Basic":84.9,"Premium":92.9,"Premium Comfort":94.9},"skus":{"Basic":"DB-KIT-059-BAS","Premium":"DB-KIT-059-PRE","Premium Comfort":"DB-KIT-059-COM"}},"kit-60-pro-sweat":{"handle":"kit-60-pro-sweat","nome":"Pro Sweat — 5 peças","composicao":"2 T-shirts + 2 Polos + 1 Sweatshirt sem capuz","totalPecas":5,"pieces":[{"name":"T-shirt","qty":2},{"name":"Polo","qty":2},{"name":"Sweatshirt","qty":1}],"prices":{"Basic":95.9,"Premium":103.9,"Premium Comfort":110.9},"skus":{"Basic":"DB-KIT-060-BAS","Premium":"DB-KIT-060-PRE","Premium Comfort":"DB-KIT-060-COM"}},"kit-61-pro-hoodie":{"handle":"kit-61-pro-hoodie","nome":"Pro Hoodie — 5 peças","composicao":"2 T-shirts + 2 Polos + 1 Hoodie com capuz","totalPecas":5,"pieces":[{"name":"T-shirt","qty":2},{"name":"Polo","qty":2},{"name":"Hoodie","qty":1}],"prices":{"Basic":97.9,"Premium":112.9,"Premium Comfort":115.9},"skus":{"Basic":"DB-KIT-061-BAS","Premium":"DB-KIT-061-PRE","Premium Comfort":"DB-KIT-061-COM"}},"kit-62-pro-exterior":{"handle":"kit-62-pro-exterior","nome":"Pro Exterior — 5 peças","composicao":"2 T-shirts + 2 Polos + 1 Softshell","totalPecas":5,"pieces":[{"name":"T-shirt","qty":2},{"name":"Polo","qty":2},{"name":"Softshell","qty":1}],"prices":{"Basic":100.9,"Premium":124.9,"Premium Comfort":130.9},"skus":{"Basic":"DB-KIT-062-BAS","Premium":"DB-KIT-062-PRE","Premium Comfort":"DB-KIT-062-COM"}},"kit-63-pro-mix":{"handle":"kit-63-pro-mix","nome":"Pro Mix — 7 peças","composicao":"3 T-shirts + 2 Polos + 1 Sweatshirt sem capuz + 1 Hoodie com capuz","totalPecas":7,"pieces":[{"name":"T-shirt","qty":3},{"name":"Polo","qty":2},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1}],"prices":{"Basic":128.9,"Premium":146.9,"Premium Comfort":157.9},"skus":{"Basic":"DB-KIT-063-BAS","Premium":"DB-KIT-063-PRE","Premium Comfort":"DB-KIT-063-COM"}},"kit-64-pro-complete":{"handle":"kit-64-pro-complete","nome":"Pro Complete — 10 peças","composicao":"5 T-shirts + 2 Polos + 1 Sweatshirt sem capuz + 1 Hoodie com capuz + 1 Softshell","totalPecas":10,"pieces":[{"name":"T-shirt","qty":5},{"name":"Polo","qty":2},{"name":"Sweatshirt","qty":1},{"name":"Hoodie","qty":1},{"name":"Softshell","qty":1}],"prices":{"Basic":174.9,"Premium":212.9,"Premium Comfort":231.9},"skus":{"Basic":"DB-KIT-064-BAS","Premium":"DB-KIT-064-PRE","Premium Comfort":"DB-KIT-064-COM"}}};
+
+function resolveKitHandle(){
+  const known = value => value && KIT_DATA[value] ? value : null;
+
+  try{
+    const ownParams = new URLSearchParams(window.location.search);
+    const ownKit = known(ownParams.get("kit"));
+    if(ownKit) return ownKit;
+  }catch(e){}
+
+  try{
+    if(document.referrer){
+      const ref = new URL(document.referrer);
+      const refKit = known(ref.searchParams.get("kit"));
+      if(refKit) return refKit;
+
+      const pathParts = ref.pathname.split("/").filter(Boolean);
+      for(const part of pathParts){
+        const decoded = decodeURIComponent(part);
+        const byHandle = known(decoded);
+        if(byHandle) return byHandle;
+      }
+    }
+  }catch(e){}
+
+  return "kit-64-pro-complete";
+}
+
+const currentHandle = resolveKitHandle();
+const currentKit = KIT_DATA[currentHandle];
+
+let selectedQuality = "Premium";
+let basePrice = currentKit.prices[selectedQuality];
+
+const kit = currentKit.pieces.map(piece => ({
+  name: piece.name,
+  qty: piece.qty,
+  m: 0,
+  f: 0
+}));
+
+const kitTotal = currentKit.totalPecas;
+
+document.getElementById("kitTotal").innerText = kitTotal;
+document.getElementById("kitSubtitle").innerText = currentKit.nome;
+document.getElementById("summaryKitName").innerText = currentKit.nome;
+document.getElementById("summaryComposition").innerText = currentKit.composicao;
+document.getElementById("warningText").innerText =
+  `Distribua todas as ${kitTotal} peças para concluir.`;
+
+document.getElementById("priceBasic").innerText =
+  formatPrice(currentKit.prices["Basic"]);
+document.getElementById("pricePremium").innerText =
+  formatPrice(currentKit.prices["Premium"]);
+document.getElementById("pricePremiumComfort").innerText =
+  formatPrice(currentKit.prices["Premium Comfort"]);
+
+const sizes = [
+"XS",
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+];
+
+const sizeState = {};
+
+/* =========================
+ADICIONAIS
+========================= */
+
+const customizationTypes = {
+
+back:{
+label:"Logo nas costas",
+price:2.50,
+enabled:false,
+all:false,
+pieces:{}
+},
+
+slogan:{
+label:"Slogan adicional",
+price:1.00,
+enabled:false,
+all:false,
+pieces:{}
+},
+
+name:{
+label:"Nome individual",
+price:1.00,
+enabled:false,
+all:false,
+pieces:{}
+}
+
+};
+
+Object
+.keys(customizationTypes)
+.forEach(type=>{
+
+kit.forEach(
+(piece,index)=>{
+
+customizationTypes[type]
+.pieces[index] = 0;
+
+});
+
+});
+
+/* =========================
+QUALIDADE
+========================= */
+
+function selectQuality(
+element,
+name
+){
+
+document
+.querySelectorAll(".quality")
+.forEach(item=>{
+
+item.classList.remove("active");
+
+});
+
+element
+.classList
+.add("active");
+
+basePrice = currentKit.prices[name];
+
+selectedQuality = name;
+
+document
+.getElementById("summaryQuality")
+.innerText = name;
+
+calculate();
+
+}
+
+/* =========================
+DISTRIBUIÇÃO
+========================= */
+
+function renderPieces(){
+
+let html = "";
+
+kit.forEach(
+(piece,index)=>{
+
+const selected =
+piece.m + piece.f;
+
+const complete =
+selected === piece.qty;
+
+html += `
+
+<div class="piece">
+
+<div>
+
+<b>
+${piece.name}
+</b>
+
+<br>
+
+<small>
+${piece.qty}
+unidade${piece.qty>1?"s":""}
+</small>
+
+</div>
+
+
+<div>
+
+<small>
+Masculino
+</small>
+
+<div class="counter">
+
+<button
+onclick="
+changeGender(
+${index},
+'m',
+-1
+)">
+−
+</button>
+
+<span>
+${piece.m}
+</span>
+
+<button
+onclick="
+changeGender(
+${index},
+'m',
+1
+)">
++
+</button>
+
+</div>
+
+</div>
+
+
+<div>
+
+<small>
+Feminino
+</small>
+
+<div class="counter">
+
+<button
+onclick="
+changeGender(
+${index},
+'f',
+-1
+)">
+−
+</button>
+
+<span>
+${piece.f}
+</span>
+
+<button
+onclick="
+changeGender(
+${index},
+'f',
+1
+)">
++
+</button>
+
+</div>
+
+</div>
+
+
+<div class="${
+complete
+? "ok"
+: "bad"
+}">
+
+${selected}/${piece.qty}
+
+${complete ? " ✓":""}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById("pieces")
+.innerHTML = html;
+
+const distributed =
+kit.reduce(
+(sum,piece)=>
+sum+piece.m+piece.f,
+0
+);
+
+document
+.getElementById("distributed")
+.innerText = distributed;
+
+document
+.getElementById("warning")
+.style.display =
+distributed === kitTotal
+? "none"
+: "block";
+
+renderSizeColorSections();
+
+renderSummary();
+
+}
+
+/* ALTERAÇÃO M/F */
+
+function changeGender(
+index,
+gender,
+amount
+){
+
+const piece =
+kit[index];
+
+if(
+amount > 0 &&
+piece.m + piece.f >= piece.qty
+){
+
+return;
+
+}
+
+if(
+piece[gender] + amount < 0
+){
+
+return;
+
+}
+
+piece[gender] += amount;
+
+trimSizes(
+index,
+gender
+);
+
+renderPieces();
+
+}
+
+/* =========================
+TAMANHOS
+========================= */
+
+function stateKey(
+index,
+gender
+){
+
+return `${index}_${gender}`;
+
+}
+
+function getState(
+index,
+gender
+){
+
+const key =
+stateKey(
+index,
+gender
+);
+
+if(
+!sizeState[key]
+){
+
+sizeState[key] = {
+
+color:"Preto",
+sizes:{}
+
+};
+
+sizes.forEach(size=>{
+
+sizeState[key]
+.sizes[size] = 0;
+
+});
+
+}
+
+return sizeState[key];
+
+}
+
+function getAllowed(
+index,
+gender
+){
+
+return gender === "m"
+? kit[index].m
+: kit[index].f;
+
+}
+
+function usedSizes(
+index,
+gender
+){
+
+const state =
+getState(
+index,
+gender
+);
+
+return Object
+.values(state.sizes)
+.reduce(
+(sum,value)=>sum+value,
+0
+);
+
+}
+
+function changeSize(
+index,
+gender,
+size,
+amount
+){
+
+const allowed =
+getAllowed(
+index,
+gender
+);
+
+if(
+allowed <= 0
+){
+
+return;
+
+}
+
+const state =
+getState(
+index,
+gender
+);
+
+const used =
+usedSizes(
+index,
+gender
+);
+
+if(
+amount > 0 &&
+used >= allowed
+){
+
+return;
+
+}
+
+if(
+state.sizes[size] + amount < 0
+){
+
+return;
+
+}
+
+state.sizes[size] += amount;
+
+renderSizeColorSections();
+
+}
+
+function trimSizes(
+index,
+gender
+){
+
+const allowed =
+getAllowed(
+index,
+gender
+);
+
+const state =
+getState(
+index,
+gender
+);
+
+let used =
+usedSizes(
+index,
+gender
+);
+
+if(
+used <= allowed
+){
+
+return;
+
+}
+
+for(
+let i=sizes.length-1;
+i>=0 && used>allowed;
+i--
+){
+
+const size =
+sizes[i];
+
+while(
+state.sizes[size] > 0 &&
+used > allowed
+){
+
+state.sizes[size]--;
+
+used--;
+
+}
+
+}
+
+}
+
+function changeColor(
+index,
+gender,
+value
+){
+
+getState(
+index,
+gender
+).color = value;
+
+}
+
+/* BLOCO TAMANHO */
+
+function renderGenderBlock(
+piece,
+index,
+gender
+){
+
+const allowed =
+getAllowed(
+index,
+gender
+);
+
+if(
+allowed <= 0
+){
+
+return "";
+
+}
+
+const genderLabel =
+gender === "m"
+? "Masculino"
+: "Feminino";
+
+const genderClass =
+gender === "m"
+? "genderBlockMale"
+: "genderBlockFemale";
+
+const state =
+getState(
+index,
+gender
+);
+
+const used =
+usedSizes(
+index,
+gender
+);
+
+const complete =
+used === allowed;
+
+let sizeHTML = "";
+
+sizes.forEach(size=>{
+
+sizeHTML += `
+
+<div class="size">
+
+<b>
+${size}
+</b>
+
+<div class="counter">
+
+<button
+onclick="
+changeSize(
+${index},
+'${gender}',
+'${size}',
+-1
+)">
+−
+</button>
+
+<span>
+${state.sizes[size]}
+</span>
+
+<button
+onclick="
+changeSize(
+${index},
+'${gender}',
+'${size}',
+1
+)">
++
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+return `
+
+<div class="genderBlock ${genderClass}">
+
+<div class="genderHeader">
+
+<div>
+
+<div class="genderTitle">
+
+${piece.name}
+—
+${genderLabel}
+
+</div>
+
+<small>
+
+${allowed}
+peça${allowed>1?"s":""}
+
+</small>
+
+</div>
+
+
+<div
+class="${
+complete
+? "progressGood"
+: "progressBad"
+}">
+
+${used}/${allowed}
+
+${complete ? " ✓":""}
+
+</div>
+
+</div>
+
+
+<div class="colorRow">
+
+<label>
+<b>
+Cor:
+</b>
+</label>
+
+<select
+onchange="
+changeColor(
+${index},
+'${gender}',
+this.value
+)
+">
+
+<option
+${state.color==="Preto"
+? "selected"
+: ""}>
+Preto
+</option>
+
+<option
+${state.color==="Branco"
+? "selected"
+: ""}>
+Branco
+</option>
+
+<option
+${state.color==="Navy"
+? "selected"
+: ""}>
+Navy
+</option>
+
+<option
+${state.color==="Royal Blue"
+? "selected"
+: ""}>
+Royal Blue
+</option>
+
+<option
+${state.color==="Red"
+? "selected"
+: ""}>
+Red
+</option>
+
+</select>
+
+</div>
+
+
+<div class="sizes">
+
+${sizeHTML}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* RENDER TAMANHOS */
+
+function renderSizeColorSections(){
+
+let html = "";
+
+kit.forEach(
+(piece,index)=>{
+
+let pieceHTML = "";
+
+if(
+piece.m > 0
+){
+
+pieceHTML +=
+renderGenderBlock(
+piece,
+index,
+"m"
+);
+
+}
+
+if(
+piece.f > 0
+){
+
+pieceHTML +=
+renderGenderBlock(
+piece,
+index,
+"f"
+);
+
+}
+
+if(
+pieceHTML !== ""
+){
+
+html += `
+
+<div class="pieceSizeGroup">
+
+<div class="pieceSizeTitle">
+${piece.name}
+</div>
+
+${pieceHTML}
+
+</div>
+
+`;
+
+}
+
+});
+
+if(
+html === ""
+){
+
+html = `
+
+<div class="info">
+
+Primeiro escolha na etapa 2
+quantas peças serão
+
+<b>
+Masculinas
+</b>
+
+e/ou
+
+<b>
+Femininas
+</b>.
+
+</div>
+
+`;
+
+}
+
+document
+.getElementById(
+"sizeColorSections"
+)
+.innerHTML = html;
+
+}
+
+/* =========================
+PERSONALIZAÇÃO
+========================= */
+
+function renderCustomizations(){
+
+let html = "";
+
+Object
+.entries(customizationTypes)
+.forEach(([type,data])=>{
+
+html += `
+
+<div class="customization">
+
+<div class="customHeader">
+
+<div class="customInfo">
+
+<b>
+${data.label}
+</b>
+
+<small>
++ ${formatPrice(data.price)} por peça
+</small>
+
+</div>
+
+<button
+class="
+toggleButton
+${data.enabled ? "active":""}
+"
+onclick="
+toggleCustomization(
+'${type}'
+)
+">
+
+${data.enabled
+? "ATIVADO"
+: "ADICIONAR"}
+
+</button>
+
+</div>
+
+
+<div
+class="
+customOptions
+${data.enabled ? "show":""}
+">
+
+<div class="allOption">
+
+<input
+type="checkbox"
+id="${type}_all"
+
+${data.all
+? "checked"
+: ""}
+
+onchange="
+toggleAllCustomization(
+'${type}',
+this.checked
+)
+">
+
+<label
+for="${type}_all">
+
+Todas as peças
+
+</label>
+
+<span>
+${kitTotal} peças
+</span>
+
+</div>
+
+
+<div class="customPieceOptions">
+
+${renderCustomizationPieceOptions(type)}
+
+</div>
+
+
+<div class="customTotal">
+
+<span>
+
+${getCustomizationQty(type)}
+peça${getCustomizationQty(type)!==1?"s":""}
+selecionada${getCustomizationQty(type)!==1?"s":""}
+
+</span>
+
+<span class="customPrice">
+
+${formatPrice(
+getCustomizationPrice(type)
+)}
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById(
+"customizations"
+)
+.innerHTML = html;
+
+renderSummaryExtras();
+
+calculate();
+
+}
+
+/* OPÇÕES HORIZONTAIS */
+
+function renderCustomizationPieceOptions(
+type
+){
+
+const data =
+customizationTypes[type];
+
+let html = "";
+
+kit.forEach(
+(piece,index)=>{
+
+const qty =
+data.pieces[index];
+
+html += `
+
+<div class="optionLine">
+
+<div class="optionName">
+
+<b>
+${piece.name}
+</b>
+
+<div class="optionLimit">
+
+até ${piece.qty}
+peça${piece.qty>1?"s":""}
+
+</div>
+
+</div>
+
+
+<div class="counter">
+
+<button
+onclick="
+changeCustomizationPiece(
+'${type}',
+${index},
+-1
+)
+">
+−
+</button>
+
+<span>
+${qty}
+</span>
+
+<button
+onclick="
+changeCustomizationPiece(
+'${type}',
+${index},
+1
+)
+">
++
+</button>
+
+</div>
+
+
+<div class="optionMax">
+
+/ ${piece.qty}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+return html;
+
+}
+
+function toggleCustomization(
+type
+){
+
+const data =
+customizationTypes[type];
+
+data.enabled =
+!data.enabled;
+
+if(
+!data.enabled
+){
+
+data.all = false;
+
+Object
+.keys(data.pieces)
+.forEach(key=>{
+
+data.pieces[key] = 0;
+
+});
+
+}
+
+renderCustomizations();
+
+}
+
+function toggleAllCustomization(
+type,
+checked
+){
+
+const data =
+customizationTypes[type];
+
+data.all =
+checked;
+
+if(
+checked
+){
+
+kit.forEach(
+(piece,index)=>{
+
+data.pieces[index] =
+piece.qty;
+
+});
+
+}
+else{
+
+kit.forEach(
+(piece,index)=>{
+
+data.pieces[index] = 0;
+
+});
+
+}
+
+renderCustomizations();
+
+}
+
+function changeCustomizationPiece(
+type,
+index,
+amount
+){
+
+const data =
+customizationTypes[type];
+
+if(
+!data.enabled
+){
+
+return;
+
+}
+
+const max =
+kit[index].qty;
+
+const current =
+data.pieces[index];
+
+const next =
+current + amount;
+
+if(
+next < 0
+){
+
+return;
+
+}
+
+if(
+next > max
+){
+
+return;
+
+}
+
+data.pieces[index] =
+next;
+
+const selected =
+getCustomizationQty(type);
+
+data.all =
+selected === kitTotal;
+
+renderCustomizations();
+
+}
+
+function getCustomizationQty(
+type
+){
+
+const data =
+customizationTypes[type];
+
+if(
+!data.enabled
+){
+
+return 0;
+
+}
+
+return Object
+.values(data.pieces)
+.reduce(
+(sum,value)=>sum+value,
+0
+);
+
+}
+
+function getCustomizationPrice(
+type
+){
+
+const data =
+customizationTypes[type];
+
+return getCustomizationQty(type)
+*
+data.price;
+
+}
+
+/* =========================
+PREÇO
+========================= */
+
+function calculate(){
+
+let finalPrice =
+basePrice;
+
+Object
+.keys(customizationTypes)
+.forEach(type=>{
+
+finalPrice +=
+getCustomizationPrice(type);
+
+});
+
+document
+.getElementById(
+"finalPrice"
+)
+.innerText =
+formatPrice(
+finalPrice
+);
+
+}
+
+function formatPrice(
+value
+){
+
+return "€" +
+value
+.toFixed(2)
+.replace(".",",");
+
+}
+
+/* =========================
+RESUMO
+========================= */
+
+function renderSummary(){
+
+let html = "";
+
+kit.forEach(piece=>{
+
+if(
+piece.m > 0 ||
+piece.f > 0
+){
+
+html += `
+
+<p>
+
+<b>
+${piece.name}:
+</b>
+
+${piece.m > 0
+? `${piece.m} Masculino`
+: ""
+}
+
+${
+piece.m > 0 &&
+piece.f > 0
+? " · "
+: ""
+}
+
+${piece.f > 0
+? `${piece.f} Feminino`
+: ""
+}
+
+</p>
+
+`;
+
+}
+
+});
+
+document
+.getElementById(
+"summaryGender"
+)
+.innerHTML = html;
+
+}
+
+function renderSummaryExtras(){
+
+let html = "";
+
+Object
+.entries(customizationTypes)
+.forEach(([type,data])=>{
+
+const qty =
+getCustomizationQty(type);
+
+if(
+data.enabled &&
+qty > 0
+){
+
+html += `
+
+<p>
+
+<b>
+${data.label}:
+</b>
+
+${qty}
+peça${qty>1?"s":""}
+
+—
+
+${formatPrice(
+getCustomizationPrice(type)
+)}
+
+</p>
+
+`;
+
+}
+
+});
+
+document
+.getElementById(
+"summaryExtras"
+)
+.innerHTML = html;
+
+}
+
+/* =========================
+VALIDAÇÃO
+========================= */
+
+function allPiecesDistributed(){
+
+return kit.every(
+piece =>
+piece.m + piece.f
+===
+piece.qty
+);
+
+}
+
+function allSizesComplete(){
+
+for(
+let index=0;
+index<kit.length;
+index++
+){
+
+const piece =
+kit[index];
+
+if(
+piece.m > 0 &&
+usedSizes(
+index,
+"m"
+)
+!==
+piece.m
+){
+
+return false;
+
+}
+
+if(
+piece.f > 0 &&
+usedSizes(
+index,
+"f"
+)
+!==
+piece.f
+){
+
+return false;
+
+}
+
+}
+
+return true;
+
+}
+
+/* =========================
+FINAL
+========================= */
+
+function finish(){
+
+if(
+!allPiecesDistributed()
+){
+
+alert(
+"Distribua todas as peças entre Masculino e Feminino."
+);
+
+return;
+
+}
+
+if(
+!allSizesComplete()
+){
+
+alert(
+"Distribua todos os tamanhos antes de continuar."
+);
+
+return;
+
+}
+
+const payload = {
+kitHandle: currentHandle,
+kitName: currentKit.nome,
+quality: selectedQuality,
+sku: currentKit.skus[selectedQuality],
+basePrice: basePrice,
+finalPrice: Number(
+  document.getElementById("finalPrice")
+    .innerText.replace("€","").replace(",",".")
+),
+pieces: kit.map((piece,index)=>({
+  name: piece.name,
+  qty: piece.qty,
+  masculino: piece.m,
+  feminino: piece.f,
+  sizesMale: piece.m > 0 ? getState(index,"m").sizes : null,
+  colorMale: piece.m > 0 ? getState(index,"m").color : null,
+  sizesFemale: piece.f > 0 ? getState(index,"f").sizes : null,
+  colorFemale: piece.f > 0 ? getState(index,"f").color : null
+})),
+extras: Object.fromEntries(
+  Object.entries(customizationTypes).map(([type,data])=>[
+    type,
+    {
+      label:data.label,
+      qty:getCustomizationQty(type),
+      price:getCustomizationPrice(type),
+      pieces:{...data.pieces}
+    }
+  ])
+)
+};
+
+try{
+  window.parent.postMessage(
+    {
+      type:"DABELLA_CONFIG_COMPLETE",
+      payload
+    },
+    "*"
+  );
+}catch(e){}
+
+alert(
+"Configuração concluída. O próximo passo é ligar este botão ao carrinho Wix."
+);
+
+}
+
+
+
+/* Aceita mudança de kit enviada pelo Wix no futuro */
+window.addEventListener("message", function(event){
+  const data = event && event.data;
+  if(
+    data &&
+    data.type === "DABELLA_SET_KIT" &&
+    data.handle &&
+    KIT_DATA[data.handle] &&
+    data.handle !== currentHandle
+  ){
+    try{
+      const url = new URL(window.location.href);
+      url.searchParams.set("kit", data.handle);
+      window.location.href = url.toString();
+    }catch(e){}
+  }
+});
+
+/* =========================
+INÍCIO
+========================= */
+
+renderPieces();
+
+renderCustomizations();
+
+calculate();
+
+renderSummary();
+
+</script>
+
+</body>
+</html>
